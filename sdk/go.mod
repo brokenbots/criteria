@@ -1,6 +1,6 @@
 module github.com/brokenbots/criteria/sdk
 
-go 1.27
+go 1.27.0
 
 require (
 	connectrpc.com/connect v1.21.1
