@@ -1,4 +1,4 @@
-go 1.27
+go 1.27.0
 
 // go1.27.0's standard library carries GO-2026-6809/6603/6599-class findings;
 // 1.27.3 shipped every fix except GO-2026-6859 (net/http MaxBytesReader
