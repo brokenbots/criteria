@@ -5,8 +5,6 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/spf13/cobra"
-
 	"github.com/brokenbots/criteria/internal/adapter/environment/sandbox"
 	"github.com/brokenbots/criteria/internal/cli"
 )
@@ -28,33 +26,7 @@ func main() {
 		os.Exit(125)
 	}
 
-	root := &cobra.Command{
-		Use:           "criteria",
-		Short:         "Criteria agent — local workflow executor",
-		SilenceErrors: true,
-	}
-	root.AddCommand(cli.NewCompileCmd())
-	root.AddCommand(cli.NewPlanCmd())
-	root.AddCommand(cli.NewApplyCmd())
-	root.AddCommand(cli.NewAgentCmd())
-	root.AddCommand(cli.NewRunCmd())
-	root.AddCommand(cli.NewValidateCmd())
-	root.AddCommand(cli.NewSpecCmd())
-	root.AddCommand(cli.NewStatusCmd())
-	root.AddCommand(cli.NewStopCmd())
-	root.AddCommand(cli.NewPauseCmd())
-	root.AddCommand(cli.NewResumeCmd())
-	root.AddCommand(cli.NewApproveCmd())
-	root.AddCommand(cli.NewWatchCmd())
-	root.AddCommand(cli.NewServeUICmd())
-	root.AddCommand(cli.NewSubmitCmd())
-	root.AddCommand(cli.NewInspectCmd())
-	root.AddCommand(cli.NewAdapterCmd())
-	root.AddCommand(cli.NewPeerCmd())
-	root.AddCommand(cli.NewServeAdapterCmd())
-	root.AddCommand(cli.NewCacheCmd())
-	root.AddCommand(cli.NewLangserverCmd())
-	root.AddCommand(cli.NewVersionCmd())
+	root := newRootCmd()
 	if err := root.Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		if code := cli.OSErrorCode(err); code > 0 {

@@ -272,10 +272,18 @@ remains the app override and keeps the whole tree (config/trust/state/cache +
 - The legacy `~/.criteria` root is gone: it is never adopted (existence-based
   or otherwise), never read, and never written. Data written to the old
   location by a previous release does not migrate automatically.
+- `criteria run` — the deprecated alias for `criteria apply --server` — is
+  removed, together with the `CRITERIA_WORKFLOW` environment variable that fed
+  its `--workflow` flag (no other command reads it).
 
 ### Migration
 
 See [docs/adapter-v2-migration.md](docs/adapter-v2-migration.md).
+
+For the removed `criteria run` alias: use `criteria apply <wf> --server <url>`;
+the server-mode flags are unchanged (`--server-codec`, `--server-tls`,
+`--tls-ca`, `--tls-cert`, `--tls-key`, `--name`, `--var-file`), and the workflow
+path is always passed positionally — `CRITERIA_WORKFLOW` no longer supplies it.
 
 For the directory-layout change: set `CRITERIA_HOME=$HOME/.local/criteria` to
 keep a single tree for state/config/cache at the pre-v0.6 default location,

@@ -36,7 +36,7 @@ Values are Go durations (`30s`, `5m`, `1500ms`) unless noted otherwise.
 | `CRITERIA_LOCAL_APPROVAL` | enum | (unset) | internal/cli apply | Selects how `criteria apply` resolves approval and signal-wait pauses non-interactively: stdin, file, env, or auto-approve. |
 | `CRITERIA_LOCAL_APPROVAL_FILE_TIMEOUT` | duration | 1h | internal/cli (strict) | How long file-mode local approval waits for the operator's decision file before the pause fails. Strict override: a malformed value fails the run loudly. |
 | `CRITERIA_LOG_LEVEL` | enum | (unset) | internal/adapterhost loader, internal/cli peer and serve-adapter | The hclog level for adapter host logs: TRACE, DEBUG, INFO, WARN, or ERROR (WARN by default when unset); also selects the slog level for criteria peer and criteria serve-adapter (INFO when unset). |
-| `CRITERIA_NAME` | string | (unset) | internal/cli apply/agent/run | The agent name used for server-mode registration (defaults to the hostname). |
+| `CRITERIA_NAME` | string | (unset) | internal/cli apply/agent | The agent name used for server-mode registration (defaults to the hostname). |
 | `CRITERIA_OPERATOR_VIEW_URL` | string | (unset) | internal/bootgate | The operator-view URL the orchestrator injects so a server-mode run can verify its CriteriaRun is still active; set together with CRITERIA_RUN_TICKET and CRITERIA_RUN_JOB, whose absence disables the boot gate. |
 | `CRITERIA_OUTPUT` | enum | auto | internal/cli apply/watch/submit | Selects the output format: auto (concise on a TTY, json when piped), concise, or json. |
 | `CRITERIA_OVERRIDE_VERSION` | string | (unset) | workflow/version | Overrides the embedded version, only when the baked-in version string is unparseable; a malformed override still fails version reporting. |
@@ -62,7 +62,7 @@ Values are Go durations (`30s`, `5m`, `1500ms`) unless noted otherwise.
 | `CRITERIA_SERVER_BOOTSTRAP_TOKEN` | string | (unset) | internal/cli apply | The token sent as the X-Server-Bootstrap header on Register in server mode; "file:<path>" reads the token from a mounted secret file. |
 | `CRITERIA_SERVER_CODEC` | enum | proto | internal/cli server flags | Selects the Connect codec for server traffic: proto (default) or json. |
 | `CRITERIA_SERVER_TLS` | enum | (unset) | internal/cli server flags | Selects the TLS mode: disable (default for http://), tls (default for https://), or mtls. |
-| `CRITERIA_SERVER_URL` | string | (unset) | internal/cli server flags | The server base URL for server-mode commands; `criteria run` and `criteria status` default their --server flag to http://localhost:8080, apply/agent leave it empty (local mode). |
+| `CRITERIA_SERVER_URL` | string | (unset) | internal/cli server flags | The server base URL for server-mode commands; `criteria status` defaults its --server flag to http://localhost:8080, apply/agent leave it empty (local mode). |
 | `CRITERIA_SERVE_ADAPTER_CONCURRENCY` | int | 8 | internal/tunables (lenient) | Shared container budget for the workflow's own step-adapter sessions while `criteria serve-adapter` serves a workflow. |
 | `CRITERIA_SESSION_CRASH_REOPEN` | enum | (unset) | internal/engine node_step | Set to 0, false, or off to disable re-opening interrupted sessions after a process crash (re-open is enabled by default). |
 | `CRITERIA_SESSION_HEARTBEAT_STALL` | duration | 90s | internal/tunables (lenient) | How long a session log stream may idle with no chunks or heartbeats before the adapter is treated as wedged. |
@@ -75,7 +75,6 @@ Values are Go durations (`30s`, `5m`, `1500ms`) unless noted otherwise.
 | `CRITERIA_TLS_KEY` | string | (unset) | internal/cli server flags | The client key PEM for mTLS. |
 | `CRITERIA_VAULT_MOUNT` | string | (unset) | internal/adapter secrets (vault provider) | The vault mount path that overrides the manifest-declared mount for the vault secret provider. |
 | `CRITERIA_VERIFY_FAILOVER_BUDGET` | duration | 1m | internal/tunables (lenient) | How long phase-B adapter verify re-waits for a fresh line after a transport-class loss before failing the adapter init with the typed budget reason. |
-| `CRITERIA_WORKFLOW` | string | (unset) | internal/cli run | The path to the workflow .chcl or .hcl file for `criteria run`. |
 | `CRITERIA_WORKFLOW_ALLOWED_PATHS` | string | (unset) | workflow file function | The OS path-list-separated allowlist of directories the file() eval function may read from (empty and unset both mean no access). |
 <!-- END AUTO:ENVREG -->
 

@@ -7,10 +7,10 @@ var registry = []*Var{
 	// --- internal/dirs: storage root resolution.
 	&CRITERIAHome, &CRITERIAStateDir, &CRITERIAAdapters,
 
-	// --- internal/cli: server connection flags shared by apply/agent/run/status/watch.
+	// --- internal/cli: server connection flags shared by apply/agent/status/watch.
 	&CRITERIAServerURL, &CRITERIAName, &CRITERIAAgentVersion, &CRITERIAServerCodec,
 	&CRITERIAServerTLS, &CRITERIATLSCA, &CRITERIATLSCert, &CRITERIATLSKey,
-	&CRITERIAServerBootstrapToken, &CRITERIAWorkflow,
+	&CRITERIAServerBootstrapToken,
 
 	// --- internal/cli: local run presentation and control listeners.
 	&CRITERIAOutput, &CRITERIAControlAddr, &CRITERIACastleAddr,
@@ -70,10 +70,10 @@ var (
 	CRITERIAAdapters = Var{name: "CRITERIA_ADAPTERS", kind: KindString, scope: "internal/dirs, internal/adapterhost discovery", doc: "The adapter install root scanned for adapter binaries (default: $CRITERIA_HOME/adapters; $CRITERIA_ADAPTERS wins)."}
 )
 
-// Server-connection flags shared by apply/agent/run/status/watch.
+// Server-connection flags shared by apply/agent/status/watch.
 var (
-	CRITERIAServerURL            = Var{name: "CRITERIA_SERVER_URL", kind: KindString, scope: "internal/cli server flags", doc: "The server base URL for server-mode commands; `criteria run` and `criteria status` default their --server flag to http://localhost:8080, apply/agent leave it empty (local mode)."}
-	CRITERIAName                 = Var{name: "CRITERIA_NAME", kind: KindString, scope: "internal/cli apply/agent/run", doc: "The agent name used for server-mode registration (defaults to the hostname)."}
+	CRITERIAServerURL            = Var{name: "CRITERIA_SERVER_URL", kind: KindString, scope: "internal/cli server flags", doc: "The server base URL for server-mode commands; `criteria status` defaults its --server flag to http://localhost:8080, apply/agent leave it empty (local mode)."}
+	CRITERIAName                 = Var{name: "CRITERIA_NAME", kind: KindString, scope: "internal/cli apply/agent", doc: "The agent name used for server-mode registration (defaults to the hostname)."}
 	CRITERIAAgentVersion         = Var{name: "CRITERIA_AGENT_VERSION", kind: KindString, scope: "internal/cli agent", doc: "The agent version reported during registration (defaults to the binary version)."}
 	CRITERIAServerCodec          = Var{name: "CRITERIA_SERVER_CODEC", kind: KindEnum, def: "proto", scope: "internal/cli server flags", doc: "Selects the Connect codec for server traffic: proto (default) or json."}
 	CRITERIAServerTLS            = Var{name: "CRITERIA_SERVER_TLS", kind: KindEnum, scope: "internal/cli server flags", doc: "Selects the TLS mode: disable (default for http://), tls (default for https://), or mtls."}
@@ -81,7 +81,6 @@ var (
 	CRITERIATLSCert              = Var{name: "CRITERIA_TLS_CERT", kind: KindString, scope: "internal/cli server flags", doc: "The client certificate PEM for mTLS."}
 	CRITERIATLSKey               = Var{name: "CRITERIA_TLS_KEY", kind: KindString, scope: "internal/cli server flags", doc: "The client key PEM for mTLS."}
 	CRITERIAServerBootstrapToken = Var{name: "CRITERIA_SERVER_BOOTSTRAP_TOKEN", kind: KindString, scope: "internal/cli apply", doc: "The token sent as the X-Server-Bootstrap header on Register in server mode; \"file:<path>\" reads the token from a mounted secret file."}
-	CRITERIAWorkflow             = Var{name: "CRITERIA_WORKFLOW", kind: KindString, scope: "internal/cli run", doc: "The path to the workflow .chcl or .hcl file for `criteria run`."}
 )
 
 // Local run presentation and control listeners.

@@ -99,14 +99,14 @@ func TestLookupIsTheAuditPoint(t *testing.T) {
 
 func TestAccessors(t *testing.T) {
 	t.Setenv("CRITERIA_NAME", "relay-1")
-	t.Setenv("CRITERIA_WORKFLOW", "")
+	t.Setenv("CRITERIA_WORKFLOW_ALLOWED_PATHS", "")
 	if got := CRITERIAName.String(); got != "relay-1" {
 		t.Errorf("String() = %q", got)
 	}
 	if got := CRITERIAName.StringOr("fallback"); got != "relay-1" {
 		t.Errorf("StringOr() = %q, kept unset sentinel", got)
 	}
-	if got := CRITERIAWorkflow.StringOr("fallback"); got != "fallback" {
+	if got := CRITERIAWorkflowAllowedPaths.StringOr("fallback"); got != "fallback" {
 		t.Errorf("StringOr() on empty = %q, want fallback", got)
 	}
 	if got := CRITERIARemoteE2E.Default(); got != "" {
