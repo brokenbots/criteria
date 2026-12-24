@@ -9,6 +9,9 @@ on:
   # this gate (and the others) pass.
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   remote-e2e:
     name: Remote adapter end-to-end

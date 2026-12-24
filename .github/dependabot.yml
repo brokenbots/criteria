@@ -24,6 +24,12 @@ updates:
         update-types:
           - minor
           - patch
+    # Held-below-latest exceptions — see the "Holding a dependency below latest"
+    # table in docs/dependency-policy.md (review date: 2027-01-24).
+    ignore:
+      - dependency-name: github.com/brokenbots/criteria-go-adapter-sdk
+      - dependency-name: github.com/sigstore/cosign/v3
+      - dependency-name: github.com/sigstore/sigstore-go
 
   # SDK sub-module
   - package-ecosystem: gomod

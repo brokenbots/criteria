@@ -5,8 +5,8 @@ go 1.27
 // This example builds against the published external SDK + proto modules, the
 // same way an external adapter author would — no local replace directives.
 require (
-	github.com/brokenbots/criteria-adapter-proto v0.5.1
-	github.com/brokenbots/criteria-go-adapter-sdk v0.5.1
+	github.com/brokenbots/criteria-adapter-proto v0.7.1-0.20261019051615-3a3aa0c1cb85
+	github.com/brokenbots/criteria-go-adapter-sdk v0.7.0
 )
 
 require (

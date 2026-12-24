@@ -126,6 +126,8 @@ bug id and a review date.
 
 | Dependency | Held at | Reason (advisory / bug) | Review by |
 | --- | --- | --- | --- |
-| _none_ | | | |
+| `github.com/sigstore/cosign/v3` (root) | v3.1.3 | Bug: cosign ≥ v3.1.7 requires `sigstore/rekor` ≥ v1.6.6, whose `sigs.k8s.io/release-utils` v0.12.5 pulls `olekukonko/tablewriter` v1.1.5; `go-mod-outdated` v0.9.0 (pinned in `tools/go.mod`) compiles against the tablewriter v0 API and breaks the `make deps-outdated` toolchain. No compatible pair exists. | 2027-01-24 |
+| `github.com/sigstore/sigstore-go` (root) | v1.2.2 | Bug: same rekor → release-utils → tablewriter v1.1.5 lift as cosign above. | 2027-01-24 |
+| `github.com/brokenbots/criteria-go-adapter-sdk` (root) | v0.5.4 | Bug: SDK ≥ v0.6.0 imports the `Example` type from an unpublished `criteria-adapter-proto` pseudo; the latest tagged proto (v0.8.0) lacks it, so MVS yields a broken pair. Unblocks on the next proto minor release. | 2027-01-24 |
 
 On the review date the exception must be cleared or re-justified.
