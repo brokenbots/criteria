@@ -3,7 +3,7 @@ module criteria-adapter-remote-smoke
 go 1.27
 
 require (
-	github.com/brokenbots/criteria-adapter-proto v0.5.1
+	github.com/brokenbots/criteria-adapter-proto v0.8.0
 	google.golang.org/grpc v1.83.2
 )
 
